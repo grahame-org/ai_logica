@@ -142,11 +142,9 @@
         {
             "OR" => @<div class="gate-content">
                 @RenderOrGateSvg(isPlacedGate)
-                @if (showSelectionIndicator) { <span>✓</span> }
             </div>,
             _ => @<div class="gate-content">
                 <span>@gateType</span>
-                @if (showSelectionIndicator) { <span>✓</span> }
             </div>
         };
     }
