@@ -7,6 +7,7 @@ using AiLogica.Components.Pages;
 using AiLogica.Tests.Helpers;
 
 namespace AiLogica.Tests.Components;
+
 public class HomePageTests : TestContext
 {
     [Theory]
@@ -103,6 +104,22 @@ public class HomePageTests : TestContext
         // Find the OR gate using its specific data attribute
         var orGateElement = component.Find("[data-gate-type='OR']");
         Assert.Contains("selected", orGateElement.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void HomePage_WithSelectedGate_ShouldNotDisplayTickMark()
+    {
+        // Arrange
+        var viewModel = TestHelper.CreateTestViewModel();
+        viewModel.SelectGate("OR"); // Pre-select the gate
+        Services.AddSingleton(viewModel);
+
+        // Act
+        var component = RenderComponent<Home>();
+
+        // Assert - Check that no tick mark (✓) is displayed on the selected gate button
+        var orGateElement = component.Find("[data-gate-type='OR']");
+        Assert.DoesNotContain("✓", orGateElement.TextContent);
     }
 
     [Fact]
